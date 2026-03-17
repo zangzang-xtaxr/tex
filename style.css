@@ -1,0 +1,487 @@
+/* iOS 风格天气应用样式 */
+
+:root {
+    --ios-blue: #007AFF;
+    --ios-green: #34C759;
+    --ios-orange: #FF9500;
+    --ios-red: #FF3B30;
+    --ios-purple: #AF52DE;
+    --ios-teal: #5AC8FA;
+    --ios-yellow: #FFCC00;
+    --ios-gray: #8E8E93;
+    --glass-bg: rgba(255, 255, 255, 0.15);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: #000;
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.weather-app {
+    position: relative;
+    min-height: 100vh;
+    padding: 20px;
+    padding-top: 60px;
+    padding-bottom: 40px;
+}
+
+/* 动态背景渐变 */
+.bg-gradient {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg,
+        #1a2980 0%,
+        #26d0ce 50%,
+        #f6d365 100%
+    );
+    z-index: -1;
+}
+
+.bg-gradient::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(circle at 20% 30%, rgba(255, 200, 100, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(100, 200, 255, 0.3) 0%, transparent 50%);
+    animation: gradientShift 15s ease-in-out infinite;
+}
+
+@keyframes gradientShift {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+/* 搜索栏 */
+.search-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 15px 20px;
+    z-index: 100;
+    background: linear-gradient(180deg, rgba(0,0,0,0.3) 0%, transparent 100%);
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 12px;
+    padding: 10px 15px;
+    border: 1px solid var(--glass-border);
+}
+
+.search-icon {
+    width: 20px;
+    height: 20px;
+    color: rgba(255, 255, 255, 0.6);
+    margin-right: 10px;
+    flex-shrink: 0;
+}
+
+.search-input {
+    flex: 1;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 17px;
+    outline: none;
+}
+
+.search-input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.location-btn {
+    background: none;
+    border: none;
+    padding: 5px;
+    cursor: pointer;
+    color: #fff;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+}
+
+.location-btn:hover {
+    opacity: 1;
+}
+
+.location-btn svg {
+    width: 22px;
+    height: 22px;
+}
+
+/* 主天气信息 */
+.main-weather {
+    text-align: center;
+    padding: 40px 0;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.city-name {
+    font-size: 32px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.weather-icon {
+    width: 120px;
+    height: 120px;
+    margin: 20px auto;
+}
+
+.sun-icon {
+    width: 100%;
+    height: 100%;
+}
+
+.sun-rays {
+    transform-origin: center;
+    animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.temperature {
+    font-size: 96px;
+    font-weight: 200;
+    line-height: 1;
+    margin: 10px 0;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.weather-desc {
+    font-size: 24px;
+    font-weight: 400;
+    opacity: 0.9;
+    margin-bottom: 10px;
+}
+
+.temp-range {
+    font-size: 17px;
+    opacity: 0.7;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* 玻璃拟态卡片 */
+.detail-card,
+.forecast-card,
+.aqi-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    margin-bottom: 15px;
+    overflow: hidden;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+/* 详细信息网格 */
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 20px;
+    gap: 20px;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.detail-label {
+    font-size: 13px;
+    opacity: 0.6;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.detail-value {
+    font-size: 19px;
+    font-weight: 500;
+}
+
+/* 预报卡片头部 */
+.card-header {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--glass-border);
+    font-size: 15px;
+    font-weight: 500;
+    opacity: 0.7;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.card-header svg {
+    width: 18px;
+    height: 18px;
+    margin-right: 8px;
+}
+
+/* 24小时预报 */
+.hourly-forecast {
+    display: flex;
+    overflow-x: auto;
+    padding: 20px;
+    gap: 25px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.hourly-forecast::-webkit-scrollbar {
+    display: none;
+}
+
+.hourly-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 50px;
+}
+
+.hourly-time {
+    font-size: 14px;
+    opacity: 0.6;
+    margin-bottom: 10px;
+}
+
+.hourly-icon {
+    width: 32px;
+    height: 32px;
+    margin: 8px 0;
+}
+
+.hourly-temp {
+    font-size: 17px;
+    font-weight: 500;
+    margin-top: 10px;
+}
+
+/* 7天预报 */
+.daily-forecast {
+    padding: 0 20px;
+}
+
+.daily-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.daily-item:last-child {
+    border-bottom: none;
+}
+
+.daily-day {
+    font-size: 17px;
+    width: 50px;
+    font-weight: 400;
+}
+
+.daily-icon {
+    width: 28px;
+    height: 28px;
+}
+
+.daily-temps {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.daily-high {
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.daily-low {
+    font-size: 17px;
+    opacity: 0.6;
+}
+
+.temp-bar {
+    width: 60px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+}
+
+.temp-bar-fill {
+    position: absolute;
+    height: 100%;
+    background: linear-gradient(90deg, var(--ios-blue), var(--ios-orange));
+    border-radius: 2px;
+}
+
+/* 空气质量卡片 */
+.aqi-card {
+    padding: 20px;
+}
+
+.aqi-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.aqi-title {
+    font-size: 15px;
+    opacity: 0.7;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.aqi-badge {
+    background: var(--ios-green);
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.aqi-value {
+    font-size: 48px;
+    font-weight: 300;
+    margin-bottom: 15px;
+}
+
+.aqi-bar {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.aqi-progress {
+    height: 100%;
+    width: 42%;
+    background: linear-gradient(90deg, var(--ios-green), var(--ios-yellow));
+    border-radius: 3px;
+    transition: width 0.5s ease;
+}
+
+.aqi-desc {
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+/* 天气图标样式 */
+.cloud-icon {
+    fill: rgba(255, 255, 255, 0.9);
+}
+
+.rain-icon {
+    stroke: #5AC8FA;
+    stroke-width: 2;
+}
+
+/* 响应式设计 */
+@media (max-width: 375px) {
+    .temperature {
+        font-size: 80px;
+    }
+
+    .city-name {
+        font-size: 28px;
+    }
+
+    .detail-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+}
+
+@media (min-width: 768px) {
+    .weather-app {
+        max-width: 600px;
+        margin: 0 auto;
+    }
+}
+
+/* 云朵动画 */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.cloud-icon {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* 雨滴动画 */
+@keyframes rain {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(10px); opacity: 0; }
+}
+
+/* 加载动画 */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}

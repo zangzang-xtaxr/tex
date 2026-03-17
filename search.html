@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>搜索城市</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .search-page {
+            background: linear-gradient(180deg, #1a2980 0%, #26d0ce 100%);
+            min-height: 100vh;
+            padding: 20px;
+            padding-top: 60px;
+        }
+
+        .search-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .back-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .back-btn svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .search-input-wrapper {
+            flex: 1;
+            position: relative;
+        }
+
+        .search-input-large {
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: 15px;
+            border: none;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            color: #fff;
+            font-size: 17px;
+            outline: none;
+        }
+
+        .search-input-large::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .search-results {
+            margin-top: 20px;
+        }
+
+        .result-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 20px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .result-item:hover {
+            transform: scale(1.02);
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .city-info h3 {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .city-info p {
+            font-size: 14px;
+            opacity: 0.6;
+        }
+
+        .city-temp-large {
+            font-size: 32px;
+            font-weight: 300;
+        }
+
+        .city-weather-icon {
+            width: 40px;
+            height: 40px;
+            margin-left: 10px;
+        }
+
+        .section-title {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.6;
+            margin: 25px 0 15px 5px;
+        }
+
+        .hot-cities {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .hot-city-tag {
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .hot-city-tag:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .hot-city-tag .city-name-small {
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .hot-city-tag .city-temp-small {
+            font-size: 13px;
+            opacity: 0.7;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="search-page">
+        <div class="search-header">
+            <button class="back-btn" onclick="history.back()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+            </button>
+            <div class="search-input-wrapper">
+                <input type="text" class="search-input-large" placeholder="搜索城市" value="北">
+            </div>
+        </div>
+
+        <div class="search-results">
+            <div class="result-item">
+                <div class="city-info">
+                    <h3>北京市</h3>
+                    <p>中国 · 北京</p>
+                </div>
+                <div style="display: flex; align-items: center;">
+                    <svg class="city-weather-icon" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="20" fill="#FFD93D"/>
+                        <g stroke="#FFD93D" stroke-width="4" stroke-linecap="round">
+                            <line x1="50" y1="10" x2="50" y2="20"/>
+                            <line x1="50" y1="80" x2="50" y2="90"/>
+                            <line x1="10" y1="50" x2="20" y2="50"/>
+                            <line x1="80" y1="50" x2="90" y2="50"/>
+                        </g>
+                    </svg>
+                    <span class="city-temp-large">26°</span>
+                </div>
+            </div>
+
+            <div class="result-item">
+                <div class="city-info">
+                    <h3>北海市</h3>
+                    <p>中国 · 广西</p>
+                </div>
+                <div style="display: flex; align-items: center;">
+                    <svg class="city-weather-icon" viewBox="0 0 100 100">
+                        <path d="M25,60 Q15,60 15,50 Q15,40 25,40 Q28,25 45,25 Q55,15 70,20 Q85,15 90,30 Q100,35 95,50 Q100,65 85,65 L25,65 Z" fill="rgba(255,255,255,0.9)"/>
+                    </svg>
+                    <span class="city-temp-large">28°</span>
+                </div>
+            </div>
+
+            <div class="result-item">
+                <div class="city-info">
+                    <h3>台北</h3>
+                    <p>中国 · 台湾</p>
+                </div>
+                <div style="display: flex; align-items: center;">
+                    <svg class="city-weather-icon" viewBox="0 0 100 100">
+                        <path d="M25,50 Q15,50 15,40 Q15,30 25,30 Q28,15 45,15 Q55,5 70,10 Q85,5 90,20 Q100,25 95,40 Q100,55 85,55 L25,55 Z" fill="rgba(200,200,200,0.8)"/>
+                    </svg>
+                    <span class="city-temp-large">24°</span>
+                </div>
+            </div>
+        </div>
+
+        <h4 class="section-title">热门城市</h4>
+        <div class="hot-cities">
+            <div class="hot-city-tag">
+                <div class="city-name-small">上海</div>
+                <div class="city-temp-small">24° 多云</div>
+            </div>
+            <div class="hot-city-tag">
+                <div class="city-name-small">广州</div>
+                <div class="city-temp-small">29° 小雨</div>
+            </div>
+            <div class="hot-city-tag">
+                <div class="city-name-small">深圳</div>
+                <div class="city-temp-small">30° 雷阵雨</div>
+            </div>
+            <div class="hot-city-tag">
+                <div class="city-name-small">杭州</div>
+                <div class="city-temp-small">25° 阴天</div>
+            </div>
+            <div class="hot-city-tag">
+                <div class="city-name-small">成都</div>
+                <div class="city-temp-small">22° 小雨</div>
+            </div>
+            <div class="hot-city-tag">
+                <div class="city-name-small">武汉</div>
+                <div class="city-temp-small">27° 晴朗</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+</body>
+</html>

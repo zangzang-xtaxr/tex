@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>我的城市</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .cities-page {
+            background: linear-gradient(180deg, #1a2980 0%, #26d0ce 100%);
+            min-height: 100vh;
+            padding: 20px;
+            padding-top: 60px;
+        }
+
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+
+        .page-title {
+            font-size: 32px;
+            font-weight: 600;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .icon-btn svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .city-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 25px;
+            margin-bottom: 15px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .city-card:hover {
+            transform: scale(1.02);
+        }
+
+        .city-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(255,200,100,0.3) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .city-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .city-name-main {
+            font-size: 28px;
+            font-weight: 500;
+        }
+
+        .city-time {
+            font-size: 14px;
+            opacity: 0.7;
+            margin-top: 5px;
+        }
+
+        .city-card-temp {
+            font-size: 56px;
+            font-weight: 200;
+            line-height: 1;
+        }
+
+        .city-card-weather {
+            font-size: 16px;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+
+        .city-card-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .city-card-detail {
+            text-align: center;
+        }
+
+        .city-card-detail span {
+            display: block;
+            font-size: 13px;
+            opacity: 0.6;
+            margin-bottom: 4px;
+        }
+
+        .city-card-detail strong {
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .add-city-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .add-city-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .add-city-icon {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 15px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .add-city-icon svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .add-city-text {
+            font-size: 17px;
+            opacity: 0.8;
+        }
+
+        .weather-icon-large {
+            width: 60px;
+            height: 60px;
+        }
+    </style>
+</head>
+<body>
+    <div class="cities-page">
+        <div class="page-header">
+            <h1 class="page-title">我的城市</h1>
+            <div class="header-actions">
+                <button class="icon-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="M21 21l-4.35-4.35"/>
+                    </svg>
+                </button>
+                <button class="icon-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- 北京 -->
+        <div class="city-card">
+            <div class="city-card-header">
+                <div>
+                    <div class="city-name-main">北京市</div>
+                    <div class="city-time">下午 2:30</div>
+                </div>
+                <svg class="weather-icon-large" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="20" fill="#FFD93D"/>
+                    <g stroke="#FFD93D" stroke-width="4" stroke-linecap="round">
+                        <line x1="50" y1="10" x2="50" y2="20"/>
+                        <line x1="50" y1="80" x2="50" y2="90"/>
+                        <line x1="10" y1="50" x2="20" y2="50"/>
+                        <line x1="80" y1="50" x2="90" y2="50"/>
+                    </g>
+                </svg>
+            </div>
+            <div class="city-card-temp">26°</div>
+            <div class="city-card-weather">晴朗 · 最高 30° 最低 18°</div>
+
+            <div class="city-card-footer">
+                <div class="city-card-detail">
+                    <span>湿度</span>
+                    <strong>45%</strong>
+                </div>
+                <div class="city-card-detail">
+                    <span>风速</span>
+                    <strong>3级</strong>
+                </div>
+                <div class="city-card-detail">
+                    <span>体感</span>
+                    <strong>28°</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- 上海 -->
+        <div class="city-card">
+            <div class="city-card-header">
+                <div>
+                    <div class="city-name-main">上海市</div>
+                    <div class="city-time">下午 2:30</div>
+                </div>
+                <svg class="weather-icon-large" viewBox="0 0 100 100">
+                    <path d="M25,60 Q15,60 15,50 Q15,40 25,40 Q28,25 45,25 Q55,15 70,20 Q85,15 90,30 Q100,35 95,50 Q100,65 85,65 L25,65 Z" fill="rgba(255,255,255,0.9)"/>
+                </svg>
+            </div>
+            <div class="city-card-temp">24°</div>
+            <div class="city-card-weather">多云 · 最高 27° 最低 20°</div>
+
+            <div class="city-card-footer">
+                <div class="city-card-detail">
+                    <span>湿度</span>
+                    <strong>65%</strong>
+                </div>
+                <div class="city-card-detail">
+                    <span>风速</span>
+                    <strong>4级</strong>
+                </div>
+                <div class="city-card-detail">
+                    <span>体感</span>
+                    <strong>26°</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- 广州 -->
+        <div class="city-card">
+            <div class="city-card-header">
+                <div>
+                    <div class="city-name-main">广州市</div>
+                    <div class="city-time">下午 2:30</div>
+                </div>
+                <svg class="weather-icon-large" viewBox="0 0 100 100">
+                    <path d="M25,50 Q15,50 15,40 Q15,30 25,30 Q28,15 45,15 Q55,5 70,10 Q85,5 90,20 Q100,25 95,40 Q100,55 85,55 L25,55 Z" fill="rgba(200,200,200,0.8)"/>
+                    <line x1="35" y1="65" x2="30" y2="75" stroke="#5AC8FA" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="50" y1="65" x2="45" y2="75" stroke="#5AC8FA" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="65" y1="65" x2="60" y2="75" stroke="#5AC8FA" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="city-card-temp">29°</div>
+            <div class="city-card-weather">小雨 · 最高 31° 最低 24°</div>
+
+            <div class="city-card-footer">
+                <div class="city-card-detail">
+                    <span>湿度</span>
+                    <strong>80%</strong>
+                </div>
+                <div class="city-card-detail">
+                    <span>风速</span>
+                    <strong>2级</strong>
+                </div>
+                <div class="city-card-detail">
+                    <span>体感</span>
+                    <strong>33°</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- 添加城市 -->
+        <div class="add-city-card">
+            <div class="add-city-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                    <line x1="12" y1="5" x2="12" y2="19"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+            </div>
+            <div class="add-city-text">添加城市</div>
+        </div>
+    </div>
+
+    <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+</body>
+</html>
